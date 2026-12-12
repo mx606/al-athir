@@ -1,0 +1,21 @@
+{
+  "name": "الأثير | إذاعة القرآن الكريم من القاهرة",
+  "short_name": "الأثير",
+  "description": "الأثير: الاستماع المباشر لإذاعة القرآن الكريم من القاهرة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06120f",
+  "theme_color": "#0b1f1a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

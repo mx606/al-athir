@@ -24,5 +24,5 @@ const CONFIG = {
 
   // نص المشاركة ورابطها
   shareText: "استمع معي لإذاعة الأثير، إذاعة القرآن الكريم من القاهرة بث مباشر",
-  shareUrl: "https://www.holyquranradio.com/"
+  shareUrl: "https://mx606.github.io/al-athir/"
 };

@@ -1,10 +1,11 @@
-const CACHE = "al-athir-v3";
+const CACHE = "al-athir-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/config.js",
   "./js/app.js",
+  "./js/schedule.js",
   "./manifest.json",
   "./icon.svg"
 ];

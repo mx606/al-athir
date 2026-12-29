@@ -1,4 +1,4 @@
-const CACHE = "al-athir-v5";
+const CACHE = "al-athir-v6";
 const ASSETS = [
   "./",
   "./index.html",

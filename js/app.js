@@ -398,6 +398,12 @@
     const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     applyTheme(next);
     store.set("theme", next);
+    document.documentElement.classList.remove("theme-changing");
+    void document.documentElement.offsetWidth;
+    document.documentElement.classList.add("theme-changing");
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("theme-changing");
+    }, 500);
   });
 
   /* ================================================

@@ -40,6 +40,56 @@
   --blob-2: rgba(169, 120, 30, 0.14);
 }
 
+[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  width: 55vmax;
+  height: 55vmax;
+  top: -38vmax;
+  right: -20vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(231, 194, 125, 0.32) 24%, transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+  animation: sunlight 8s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .blob {
+  filter: blur(72px);
+  opacity: 0.72;
+  animation-duration: 26s;
+}
+
+[data-theme="light"] .blob.b1 {
+  animation: sunlight-drift 18s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .blob.b2 {
+  animation-duration: 24s;
+  animation-delay: -8s;
+}
+
+@keyframes sunlight {
+  0% {
+    transform: translate3d(-1vmax, 0, 0) scale(0.96);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(4vmax, 3vmax, 0) scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes sunlight-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-5vmax, 4vmax, 0) scale(1.12);
+  }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -164,6 +214,25 @@ summary:focus-visible {
 .icon-btn .icon-sun { display: none; }
 [data-theme="light"] .icon-btn .icon-sun { display: block; }
 [data-theme="light"] .icon-btn .icon-moon { display: none; }
+
+.theme-changing .icon-btn {
+  animation: theme-pop 0.45s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.theme-changing .icon-sun,
+.theme-changing .icon-moon {
+  animation: icon-turn 0.45s ease-out;
+}
+
+@keyframes theme-pop {
+  50% { transform: scale(0.88) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes icon-turn {
+  from { transform: rotate(-90deg) scale(0.7); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
 
 /* ===== البطاقة الرئيسية ===== */
 .card {
@@ -718,9 +787,12 @@ body.focus-mode .focus-exit { display: grid; }
   .wave { width: 92px; height: 92px; }
 }
 
-/* Disable all animation and transition effects throughout the project. */
-*, *::before, *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

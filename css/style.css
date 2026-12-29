@@ -718,6 +718,9 @@ body.focus-mode .focus-exit { display: grid; }
   .wave { width: 92px; height: 92px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+/* Disable all animation and transition effects throughout the project. */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }

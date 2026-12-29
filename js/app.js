@@ -88,7 +88,6 @@
     const bar = document.createElement("span");
     bar.className = "bar";
     bar.style.width = "4px";
-    bar.style.animationDelay = (i * 0.07) + "s";
     vizEl.appendChild(bar);
   }
 
@@ -337,7 +336,6 @@
       const li = document.createElement("li");
       if (i === currentIdx) li.classList.add("current");
       if (i === nextIdx) li.classList.add("next");
-      li.style.animationDelay = (i * 0.04) + "s";
 
       const time = document.createElement("span");
       time.className = "time";
